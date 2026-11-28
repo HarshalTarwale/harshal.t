@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# harshal.t — portfolio
 
-## Getting Started
+The portfolio of Harshal Tarwale, Full Stack Developer & UI/UX Designer. It's a single page built with Next.js 16 (App Router, TypeScript).
 
-First, run the development server:
+It's a faithful port of the finished HTML/CSS/JS design in `DESIGN.zip`, which is kept locally and not in git because it's 150 MB. The design keeps the same layout, copy, colours, type, motion and WebGL effects.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run it
+
+```sh
+npm install
+npm run dev      # http://localhost:3000  (use localhost, not 127.0.0.1: Next blocks dev assets on other hosts)
+npm run build    # production build (the page is prerendered as static HTML)
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|------|------|
+| `app/layout.tsx` | metadata, and the boot script that sets `html.js` / `html.motion` / `html.return-visit` before first paint |
+| `app/page.tsx` | composes the sections in order |
+| `app/globals.css` | the design's `fonts.css` + `styles.css` + `hero.css` + `site.css`, unchanged; keeps the `--fs` big-screen scale |
+| `data/site.ts` | all repeatable copy: links, services, case studies, more builds, process steps, stats, toolkit |
+| `components/Sections.tsx`, `SectionsBottom.tsx` | section markup (server components) |
+| `components/Header.tsx` | header island + Gooey Nav |
+| `components/HeroArt.tsx`, `DarkVeil.jsx` | hero WebGL background (React Bits Dark Veil); ember-trail fallback without WebGL2 |
+| `components/LanyardStage.tsx` | 3D ID badge, loaded lazily when About comes near |
+| `components/BriefForm.tsx` | project brief → prepared WhatsApp message |
+| `components/Effects.tsx` | starts `lib/motion.ts` + `lib/interactions.ts` after hydration and tears them down on unmount |
+| `lib/motion.ts` | Lenis + GSAP (ScrollTrigger, SplitText, ScrambleText): preloader, reveals, marquees, stacked cases, pinned process, previews, magnetic |
+| `lib/gooey-nav.js`, `lib/lanyard.js`, `lib/ember.js` | the design's WebGL engines, wrapped as init → cleanup |
+| `public/assets/` | fonts, screenshots, lanyard card images, icons |
+| `public/licenses/` | font and library licences (React Bits code is MIT + Commons Clause: fine to use on this site, not to resell) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Updating content
 
-## Learn More
+- **New project:** add an entry to `cases` or `moreBuilds` in `data/site.ts`. Then put two screenshots in `public/assets/work/`: `name.jpg` (1440×900) and `name-m.jpg` (390×844).
+- **Stats, services, process steps, links:** edit them in `data/site.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Rules carried over from the design
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- These were removed on purpose; don't bring them back: the custom cursor, the hero cursor glow or mouse-following headline, other hero backgrounds, social-icon tooltips, header hide-on-scroll, and the name on the ID card front.
+- Every WebGL/GSAP piece is client-only and disposes itself on unmount, so it's safe under StrictMode. `prefers-reduced-motion` turns off the preloader, WebGL, smooth scroll and pinning.
