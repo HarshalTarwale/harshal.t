@@ -7,11 +7,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import Lenis from 'lenis';
+import { announceIntroDone } from './events';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
+const announce = announceIntroDone;
+
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+
+/** Endless tweens only run while their element is (nearly) on screen. */
+const runWhileVisible = (el: Element, tween: gsap.core.Animation) => {
+  tween.pause();
+  ScrollTrigger.create({
+    trigger: el, start: 'top bottom+=100', end: 'bottom top-=100',
+    onToggle: self => { if (self.isActive) tween.resume(); else tween.pause(); },
+  });
+  if (ScrollTrigger.isInViewport(el)) tween.resume();
+};
 
 export function initMotion(): () => void {
   const root = document.documentElement;
@@ -45,6 +58,7 @@ export function initMotion(): () => void {
 
   if (reduce) {
     removePreloader();
+    announce();
     return () => { ac.abort(); undo.forEach(fn => fn()); };
   }
 
@@ -56,7 +70,9 @@ export function initMotion(): () => void {
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
   lenis.on('scroll', ScrollTrigger.update);
   const lenisRaf = (time: number) => lenis.raf(time * 1000);
-  gsap.ticker.add(lenisRaf);
+  // prioritize: Lenis moves the page (and ScrollTrigger reads the new position) at the START of each
+  // tick, before GSAP writes any styles — otherwise every read forces a style recalc mid-frame
+  gsap.ticker.add(lenisRaf, false, true);
   gsap.ticker.lagSmoothing(0);
   undo.push(() => {
     gsap.ticker.remove(lenisRaf);
@@ -93,7 +109,7 @@ export function initMotion(): () => void {
     const barEl = preloader?.querySelector<HTMLElement>('.preloader-bar');
     const fontsReady = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
 
-    const intro = gsap.timeline({ paused: true, onComplete: () => { lenis.start(); ScrollTrigger.refresh(); } });
+    const intro = gsap.timeline({ paused: true, onComplete: () => { lenis.start(); ScrollTrigger.refresh(); announce(); } });
     if (preloader) {
       intro
         .to(preloader.querySelector('.preloader-count'), { yPercent: -30, opacity: 0, duration: 0.5, ease: 'power3.in' })
@@ -119,6 +135,7 @@ export function initMotion(): () => void {
         gsap.set([...heroItems, ...titleLines], { clearProps: 'transform,opacity' });
         removePreloader();
         lenis.start();
+        announce();
       }
     }, 7000);
   });
@@ -180,13 +197,14 @@ export function initMotion(): () => void {
       const dir = Number(row.dataset.marquee) || 1;
       tween.timeScale(dir);
       marquees.push({ tween, dir });
+      runWhileVisible(row, tween); // four endless marquees: off screen they'd still restyle every frame
     });
   });
   let boost = 0;
   let scrollDir = 1;
   const marqueeTick = () => {
     boost *= 0.93;
-    marquees.forEach(({ tween, dir }) => tween.timeScale(dir * scrollDir * (1 + boost)));
+    marquees.forEach(({ tween, dir }) => { if (!tween.paused()) tween.timeScale(dir * scrollDir * (1 + boost)); });
   };
   add(() => {
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => { scrollDir = self.direction; boost = Math.min(Math.abs(self.getVelocity()) / 260, 7); } });
@@ -204,7 +222,10 @@ export function initMotion(): () => void {
       // fully sharp by the time the paragraph's centre reaches mid-screen, so it can be read in full
       gsap.fromTo(split.words, { opacity: 0.12, filter: 'blur(7px)' }, {
         opacity: 1, filter: 'blur(0px)', ease: 'none', stagger: 0.1,
-        scrollTrigger: { trigger: statement, start: 'top 82%', end: 'center 50%', scrub: 0.5 },
+        scrollTrigger: {
+          trigger: statement, start: 'top 82%', end: 'center 50%', scrub: 0.5,
+          onToggle: self => statement.classList.toggle('is-blurring', self.isActive),
+        },
       });
       gsap.from(statement.querySelectorAll('.chip-img'), { width: 0, marginInline: 0, borderWidth: 0, duration: 1, ease: 'expo.out', stagger: 0.2, scrollTrigger: { trigger: statement, start: 'top 60%', once: true } });
     }
@@ -230,8 +251,11 @@ export function initMotion(): () => void {
     const yTo = gsap.quickTo(preview, 'y', { duration: 0.55, ease: 'power3' });
     gsap.set(preview, { xPercent: -50, yPercent: -50 });
     let rot = 0;
+    let shown = false;
+    const hide = (vars: gsap.TweenVars) => { shown = false; gsap.to(preview, { opacity: 0, scale: 0.6, overwrite: 'auto', ...vars }); };
     items.forEach(item => {
       item.addEventListener('pointerenter', event => {
+        shown = true;
         const src = item.dataset.preview!;
         if (img.getAttribute('src') !== src) img.src = src;
         gsap.set(preview, { x: event.clientX, y: event.clientY });
@@ -243,9 +267,10 @@ export function initMotion(): () => void {
         xTo(event.clientX + 40); yTo(event.clientY);
         gsap.to(preview, { rotate: rot, duration: 0.4, overwrite: 'auto' });
       }, { signal });
-      item.addEventListener('pointerleave', () => { gsap.to(preview, { opacity: 0, scale: 0.6, rotate: 0, duration: 0.35, ease: 'power2.in', overwrite: 'auto' }); }, { signal });
+      item.addEventListener('pointerleave', () => hide({ rotate: 0, duration: 0.35, ease: 'power2.in' }), { signal });
     });
-    lenis.on('scroll', () => { gsap.to(preview, { opacity: 0, scale: 0.6, duration: 0.2, overwrite: 'auto' }); });
+    // hide while scrolling — but only if it's showing (this runs on every scroll frame)
+    lenis.on('scroll', () => { if (shown) hide({ duration: 0.2 }); });
   };
   add(() => {
     gsap.from('.service-row', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.service-rows', start: 'top 85%', once: true } });
@@ -348,7 +373,7 @@ export function initMotion(): () => void {
       const oy = gsap.quickTo(orb, 'y', { duration: 0.8, ease: 'power3' });
       play.addEventListener('pointermove', e => { const b = play.getBoundingClientRect(); ox(e.clientX - b.left - b.width / 2); oy(e.clientY - b.top - b.height / 2); }, { signal });
       play.addEventListener('pointerleave', () => { ox(0); oy(0); }, { signal });
-      gsap.to(orb, { scale: 1.25, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      runWhileVisible(play, gsap.to(orb, { scale: 1.25, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
       ScrollTrigger.create({ trigger: play, start: 'top 80%', once: true, onEnter: bounce });
     });
   }
@@ -372,6 +397,7 @@ export function initMotion(): () => void {
 
   // ---------- Contact: section opens up ----------
   add(() => {
+    ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', toggleClass: { targets: '.contact', className: 'is-inview' } });
     gsap.fromTo('.contact', { clipPath: 'inset(7% 5% 0% 5% round 60px)' }, { clipPath: 'inset(0% 0% 0% 0% round 36px)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 25%', scrub: true } });
     gsap.from('.brief', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact-grid', start: 'top 70%', once: true } });
     gsap.from('.contact-links li', { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.contact-links', start: 'top 90%', once: true } });
@@ -401,10 +427,8 @@ export function initMotion(): () => void {
   if (document.readyState === 'complete') requestAnimationFrame(refresh);
   else window.addEventListener('load', refresh, { signal });
   document.fonts.ready.then(refresh);
-  // pinned/sticky sections measure images: refresh when lazy screenshots arrive
-  $$<HTMLImageElement>('.work img, .process img').forEach(img => {
-    if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true, signal });
-  });
+  // (No refresh per lazy screenshot: they have fixed width/height + aspect-ratio, so nothing shifts,
+  // and a full refresh mid-scroll is a visible hitch.)
 
   return () => {
     alive = false;

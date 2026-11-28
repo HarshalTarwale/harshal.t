@@ -41,3 +41,16 @@ npm start
 
 - These were removed on purpose; don't bring them back: the custom cursor, the hero cursor glow or mouse-following headline, other hero backgrounds, social-icon tooltips, header hide-on-scroll, and the name on the ID card front.
 - Every WebGL/GSAP piece is client-only and disposes itself on unmount, so it's safe under StrictMode. `prefers-reduced-motion` turns off the preloader, WebGL, smooth scroll and pinning.
+
+## Performance notes (keep these when changing things)
+
+- **ID badge (lanyard):** starting three.js used to freeze the page for 1–4 s right as the card dropped. Now it prepares hidden in the background (`components/LanyardStage.tsx` → `prepare()` in `lib/lanyard.js`):
+  - It starts after the hero entrance.
+  - Its blocking steps wait for a moment when the visitor isn't scrolling.
+  - Shaders, including the lighting map's, compile with `compileAsync`, which doesn't block.
+  - `play()` starts the drop once the card is on screen and ready.
+  - `three` is pinned to `0.187.0`, because the lighting-map warm-up uses PMREMGenerator internals.
+- **Header glass:** the refraction filter is painted once, invisibly, after the intro, so the first scroll doesn't pay for compiling its shaders. Its maps and canvas re-measure once a resize settles, not on every frame.
+- **Motion:** Lenis runs first in the GSAP ticker, so scroll reads happen before style writes. Endless tweens (marquees, the orb) pause off screen. Hover previews only animate when they're showing.
+- **CSS** (`app/globals.css` sections 5–6): GPU layers for the scroll-driven transforms, a smaller grain layer, and a GPU-only status-dot pulse. Contact blobs pause off screen and stay still on touch devices. There are layout fixes for tablet portrait and landscape phones.
+- Card images are WebP: front 249 KB (was 1.4 MB PNG), back lossless.

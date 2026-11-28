@@ -753,3 +753,55 @@ html:not(.motion) .process-line i { transform: scaleX(1); }
   .step::before { left: -5px; top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .grain, .blob { animation: none !important; } }
+
+/* ==========================================================================
+   5. Performance layer (Next.js build) — no visual change intended.
+   Scroll-driven transforms get their own GPU layer, so moving them doesn't repaint the page.
+   ========================================================================== */
+/* grain: the shake is ±3% of the layer's own size, so 10% of overscan is enough — a 1.2× layer
+   instead of a 2× one (≈ a third of the pixels to composite on every frame, on every page) */
+.grain { inset: -10%; will-change: transform; }
+html.motion .hero-content, html.motion .hero-art, html.motion .tape-row, html.motion .phone { will-change: transform; }
+@media (min-width: 1101px) {
+  html.motion .case { will-change: transform; }
+  html.motion .case-shade { will-change: opacity; }
+}
+/* About statement: words un-blur while it scrolls through — layers only while that is happening */
+.statement.is-blurring .bw { will-change: filter, opacity; }
+/* Contact: the drifting glow only animates while the section is on screen (set in lib/motion.ts);
+   on touch devices it stays still — the blurred blobs + frosted form are costly to redraw on phones */
+html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
+@media (pointer: coarse) { .blob { animation-play-state: paused !important; } }
+/* Status-dot pulse, compositor-only: the design animates box-shadow, which restyles the page every frame
+   (and makes every scroll read force a style recalc). Same ring — 0 → 8px spread, .6 → 0 alpha at 70% —
+   drawn by a pseudo-element behind the dot (z-index -1, like a box-shadow) using transform + opacity. */
+.hero-avail .status-dot, .about-meta .status-dot { position: relative; animation: none; }
+.hero-avail .status-dot::after, .about-meta .status-dot::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: rgba(255,129,63,.6);
+  animation: pulse-ring 2s infinite; will-change: transform, opacity; pointer-events: none;
+}
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3.667); opacity: 0; } }
+/* hero-only loops stop once the hero is behind us (body.past-hero is set in lib/motion.ts) */
+.past-hero .hero-scroll i::after, .past-hero .hero-avail .status-dot::after { animation-play-state: paused; }
+/* phones: the (still) blobs don't need their own GPU layers — the blur is then painted once, not
+   recomposited on every scroll frame */
+@media (pointer: coarse) { .blob { will-change: auto; } }
+
+/* ==========================================================================
+   6. Screen-size refinements (Next.js build) — only where the design had no rule for the screen.
+   ========================================================================== */
+/* Tablets in portrait (651–1100px wide, taller than wide): the design's 5.3/7.8vw headline left most of
+   a tall hero empty. Bigger, same 0.68 ratio between the lines; "Website iconic." still fits the column. */
+@media (min-width: 651px) and (max-width: 1100px) and (orientation: portrait) {
+  .hl-1 { font-size: 6.6vw; }
+  .hl-2 { font-size: 9.7vw; }
+}
+/* Phones held sideways (short landscape screens): the hero's 680–760px minimum height put the headline
+   and buttons below the fold. Compact hero so the headline and both buttons fit the first screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: 430px; --hero-top: 84px; }
+  .hero-title { margin-top: 14px; }
+  .hero-actions { margin-top: 22px; }
+  .hero-actions .btn { --h: 50px; --dot: 40px; }
+  .hero-meta { bottom: 18px; }
+}

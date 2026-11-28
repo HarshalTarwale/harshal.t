@@ -1,13 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { onIntroDone, whenIdle } from '@/lib/events';
 
 // About: 3D ID badge on a lanyard (React Bits Lanyard → lib/lanyard.js, three.js + physics).
-// The engine is fetched a little early (900px before the stage) but only dropped in once the stage is
-// on screen, so the swing is seen. Disposed on unmount. Static badge image until then (and as fallback).
-const options = (small: boolean) => ({
-  frontImage: '/assets/lanyard/card-front.png',
-  backImage: '/assets/lanyard/card-back.png',
+//
+// Smooth start (the drop used to run during a multi-second freeze while three.js compiled its shaders):
+// 1. prepare — once the hero entrance is done and the browser is idle, load the engine and mount it
+//    hidden; images decode off-thread, shaders compile without blocking, and the few steps that do
+//    block (environment map, texture uploads) wait for a moment when the visitor isn't scrolling
+//    (lib/lanyard.js → prepare(), `gate`).
+// 2. play — when the stage is on screen and everything is ready, show it and start the intro drop.
+// The static badge image shows until then (and stays if WebGL is unavailable).
+const options = (small: boolean, coarse: boolean) => ({
+  frontImage: '/assets/lanyard/card-front.webp',
+  backImage: '/assets/lanyard/card-back.webp',
   strapImage: '/assets/lanyard/strap.jpg',
   finish: 'matte',
   cardColor: '#0b0908',
@@ -18,6 +25,9 @@ const options = (small: boolean) => ({
   intro: true,
   size: small ? 0.58 : 0.5,
   strapLength: small ? 0.6 : 0.7,
+  autoplay: false,
+  // retina-sharp, but capped: the canvas is tall and the materials are physical (clearcoat, sheen)
+  maxDpr: coarse ? 1.5 : 1.75,
 });
 
 // Touch screens say "Tap to flip". Read from the media query (server render: "Click").
@@ -28,7 +38,12 @@ const subscribeHover = (cb: () => void) => {
   return () => mq.removeEventListener('change', cb);
 };
 
-type Api = { update: (o: object) => void; destroy: () => void } | null;
+type Api = {
+  update: (o: object) => void;
+  prepare: () => Promise<void>;
+  play: () => void;
+  destroy: () => void;
+} | null;
 
 export function LanyardStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -39,38 +54,97 @@ export function LanyardStage() {
     const stage = stageRef.current;
     if (!stage) return;
     const small = window.matchMedia('(max-width: 1100px)');
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
     let api: Api = null;
     let cancelled = false;
-    let engine: Promise<typeof import('@/lib/lanyard')> | null = null;
-    const load = () => (engine ??= import('@/lib/lanyard'));
-    const onSize = () => api?.update(options(small.matches));
+    let ready = false;
+    let wanted = false; // the stage is on screen: play as soon as ready
+    let urgent = false; // the stage is about to arrive: stop waiting for a still moment
+    let preparing: Promise<void> | null = null;
+    const onSize = () => api?.update(options(small.matches, coarse));
 
-    const early = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      early.disconnect();
-      load().catch(() => {});
-    }, { rootMargin: '900px 0px' });
-    early.observe(stage);
+    // gate for blocking steps: wait until the page has been still for a moment and the browser is idle —
+    // unless the badge is already on screen, then go now
+    let lastScroll = 0;
+    const onScroll = () => { lastScroll = performance.now(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const timers = new Set<() => void>();
+    const gate = () => new Promise<void>(resolve => {
+      const check = () => {
+        if (cancelled || wanted || urgent) return resolve();
+        if (performance.now() - lastScroll < 300) {
+          const id = setTimeout(check, 120);
+          timers.add(() => clearTimeout(id));
+          return;
+        }
+        timers.add(whenIdle(() => resolve(), 400));
+      };
+      check();
+    });
 
-    const drop = new IntersectionObserver(entries => {
+    const play = () => {
+      if (cancelled || !api || !ready || !wanted) return;
+      // start on a fresh frame so the first physics step isn't sharing it with other work
+      requestAnimationFrame(() => {
+        if (cancelled || !api) return;
+        api.play();
+        setLive(true);
+      });
+    };
+
+    // the engine (three.js) is ~80 ms of script evaluation, and mounting creates the WebGL context:
+    // both wait for a still moment too
+    const prepare = () => (preparing ??= gate()
+      .then(() => (cancelled ? null : import('@/lib/lanyard')))
+      .then(async mod => {
+        if (!mod || cancelled) return;
+        // the import's evaluation and the mount each get their own frame
+        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+        await gate();
+        if (cancelled) return;
+        api = mod.mountLanyard(stage, { ...options(small.matches, coarse), gate });
+        if (!api) return;
+        small.addEventListener('change', onSize);
+        await api.prepare();
+        if (cancelled) return;
+        ready = true;
+        play();
+      })
+      .catch(err => console.warn('Lanyard unavailable; showing the static badge.', err)));
+
+    // 1. a moment after the intro (never during the preloader / hero entrance), so the first
+    //    look at the hero stays untouched
+    const stopIntro = onIntroDone(() => {
+      const id = setTimeout(prepare, 1200);
+      timers.add(() => clearTimeout(id));
+    });
+
+    // 1b. the visitor is heading there without pausing: get ready while the tape is still on screen
+    const approaching = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) return;
-      drop.disconnect();
-      load()
-        .then(({ mountLanyard }) => {
-          if (cancelled) return;
-          api = mountLanyard(stage, options(small.matches));
-          if (!api) return;
-          setLive(true);
-          small.addEventListener('change', onSize);
-        })
-        .catch(err => console.warn('Lanyard unavailable; showing the static badge.', err));
+      approaching.disconnect();
+      urgent = true;
+      if ((window as Window & { __htIntroDone?: boolean }).__htIntroDone) prepare();
+    }, { threshold: 0 }); // the stage starts inside the tape, so this fires a few hundred px before the card shows
+    approaching.observe(stage);
+
+    // 2. drop it in once it's on screen, so the drop is seen
+    const onScreen = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      onScreen.disconnect();
+      wanted = true;
+      prepare();
+      play();
     }, { threshold: 0.35 });
-    drop.observe(stage);
+    onScreen.observe(stage);
 
     return () => {
       cancelled = true;
-      early.disconnect();
-      drop.disconnect();
+      stopIntro();
+      timers.forEach(stop => stop());
+      window.removeEventListener('scroll', onScroll);
+      onScreen.disconnect();
+      approaching.disconnect();
       small.removeEventListener('change', onSize);
       api?.destroy();
       api = null;
@@ -86,7 +160,7 @@ export function LanyardStage() {
       aria-label="Harshal’s ID badge hanging from the tape. Drag it, throw it, or click to flip it."
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static badge, positioned by globals.css */}
-      <img className="lanyard-fallback" src="/assets/lanyard/card-front.png" alt="" width={1536} height={2160} loading="lazy" />
+      <img className="lanyard-fallback" src="/assets/lanyard/card-front.webp" alt="" width={1536} height={2160} loading="lazy" decoding="async" />
       <span className="lanyard-hint" aria-hidden="true">{touch ? 'Tap to flip' : 'Click to flip'}</span>
     </div>
   );
