@@ -805,3 +805,12 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
   .hero-actions .btn { --h: 50px; --dot: 40px; }
   .hero-meta { bottom: 18px; }
 }
+
+/* Active nav pill label: it sits on a translucent orange glass pill, so the thin dark-brown text looked
+   muddy. A darker ink, a hairline stroke (thickens the letters without changing their width, so the clipped
+   copy still lines up with the real links) and a soft light edge make it read clearly. */
+.gooey-nav { --gn-active-ink: #120500; }
+.gooey-nav__list--active .gooey-nav__link {
+  -webkit-text-stroke: .4px currentColor;
+  text-shadow: 0 1px 0 rgba(255, 238, 205, .38), 0 0 8px rgba(255, 214, 150, .25);
+}
