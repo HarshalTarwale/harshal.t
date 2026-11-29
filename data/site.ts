@@ -30,28 +30,24 @@ export const services = [
     title: 'UI/UX Design',
     desc: 'Clear user journeys, wireframes and polished Figma design systems — designed with the build already in mind.',
     tags: ['Figma', 'Prototyping', 'Design systems', 'Mobile-first'],
-    preview: '/assets/work/maison.jpg',
   },
   {
     num: '02',
     title: 'Websites',
     desc: 'Fast, responsive brand sites and landing pages with motion that feels expensive and SEO that gets you found.',
     tags: ['Next.js', 'React', 'GSAP', 'SEO'],
-    preview: '/assets/work/techmonkeys.jpg',
   },
   {
     num: '03',
     title: 'E-commerce',
     desc: 'Online stores built around your brand — collections, product pages and carts, ready for Shopify or a custom checkout.',
     tags: ['Storefronts', 'Shopify-ready', 'Headless', 'Catalogues'],
-    preview: '/assets/work/erayah.jpg',
   },
   {
     num: '04',
     title: 'Web apps & dashboards',
     desc: 'Full-stack products — auth, databases, APIs, admin panels and real-time dashboards. Secure, typed and tested.',
     tags: ['TypeScript', 'PostgreSQL', 'APIs', 'Real-time'],
-    preview: '/assets/work/ppe.jpg',
   },
 ] as const;
 

@@ -243,7 +243,7 @@ export function initMotion(): () => void {
     gsap.from('.stat', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.stats', start: 'top 88%', once: true } });
   });
 
-  // ---------- Services rows + cursor preview ----------
+  // ---------- Services rows reveal + More builds cursor preview ----------
   const followPreview = (items: HTMLElement[], preview: HTMLElement | null) => {
     if (!finePointer || !preview) return;
     const img = preview.querySelector('img')!;
@@ -274,7 +274,7 @@ export function initMotion(): () => void {
   };
   add(() => {
     gsap.from('.service-row', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.service-rows', start: 'top 85%', once: true } });
-    followPreview($$('.service-row'), $('.service-preview'));
+    // (Services rows have no cursor preview — clients should read what each service includes.)
     followPreview($$('.index-list a'), $('.index-preview'));
   });
 

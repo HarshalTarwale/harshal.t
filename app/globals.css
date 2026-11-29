@@ -814,3 +814,52 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
   -webkit-text-stroke: .4px currentColor;
   text-shadow: 0 1px 0 rgba(255, 238, 205, .38), 0 0 8px rgba(255, 214, 150, .25);
 }
+
+/* ==========================================================================
+   7. Polish pass (Next.js build)
+   ========================================================================== */
+
+/* --- Services: the orange arrow circle ---
+   It was a rotated "↗" text glyph in a 1px transparent border: the gradient repeated under the border
+   (a jagged notch on the circle's edge) and the glyph sat slightly off-centre. Now: a real SVG arrow,
+   exactly centred; the gradient fills the whole circle edge to edge; only the arrow turns (45°, ↗ → →),
+   so the gradient stays still instead of spinning with the circle. */
+.sr-arrow { font-size: 0; background-origin: border-box; background-clip: border-box; }
+.sr-arrow svg { width: calc(20px * var(--fs)); height: calc(20px * var(--fs)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .55s var(--ease-out); }
+@media (hover: hover) {
+  .service-row:hover .sr-arrow { transform: none; background-image: var(--fire-text); border-color: transparent; color: #0b0a09; box-shadow: 0 8px 26px -8px rgba(255, 90, 31, .55); }
+  .service-row:hover .sr-arrow svg { transform: rotate(45deg); }
+}
+
+/* --- More builds: the column guides were cutting through the text ---
+   The faint Figma column guides sit at 34.4 / 50 / 65.6 % of the page. The "sector" and "stack" columns
+   now start just right of the 50 % and 65.6 % guides (the guides are symmetric around the page centre,
+   and so is the list), so each guide separates columns instead of running through "Digital studio · Dubai". */
+@media (min-width: 1101px) {
+  .index-list a { grid-template-columns: 60px minmax(0, calc(50% - 60px)) 15.6vw minmax(0, 1fr) 40px; column-gap: 0; }
+  .ix-sector, .ix-stack { padding-left: 18px; }
+}
+
+/* --- Process: the big step numbers and the steps' alignment ---
+   1. "03"/"04" lost the bottom of their glyphs: the gradient fill (background-clip: text) is only painted
+      inside the line box, and this line-height (.82) is shorter than the glyphs. Extra padding is added and
+      cancelled with a negative margin, so nothing moves.
+   2. The "You get" row sat higher on steps with shorter text. All steps are now the same height and the
+      row is pinned to the bottom, so it lines up across all four. */
+.step-n { padding: .06em .1em .16em 0; margin: -.06em -.1em -.16em 0; }
+.step { display: flex; flex-direction: column; }
+.step p:not(.step-out) { margin-bottom: 24px; }
+.step .step-out { margin-top: auto; }
+/* the design's own hover rule uses the `background` shorthand, which resets the origin — set it again last */
+@media (hover: hover) { .service-row:hover .sr-arrow { background-origin: border-box; background-clip: border-box; } }
+/* keep the project names where they were (the column gap that used to separate them from the number was removed) */
+@media (min-width: 1101px) { .ix-name { padding-left: 20px; } }
+
+/* ==========================================================================
+   8. Contact headline size (Next.js build)
+   Syne 800 is very wide, so the design's 7.6vw / 150px headline broke into five huge lines and
+   out-shouted the form beside it. Smaller, so "Let's make / your website / iconic." sits in ~3 lines.
+   ========================================================================== */
+.contact-title { font-size: clamp(calc(44px * var(--fs)), 4.7vw, calc(92px * var(--fs))); line-height: .94; margin-top: 22px; }
+@media (max-width: 1100px) { .contact-title { font-size: clamp(calc(44px * var(--fs)), 8vw, calc(84px * var(--fs))); } }
+@media (max-width: 650px) { .contact-title { font-size: clamp(calc(40px * var(--fs)), 11vw, calc(56px * var(--fs))); } }

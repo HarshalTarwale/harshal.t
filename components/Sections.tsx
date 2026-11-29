@@ -103,17 +103,16 @@ export function Services() {
 
         <ol className="service-rows">
           {services.map(s => (
-            <li key={s.num} className="service-row" data-preview={s.preview}>
+            <li key={s.num} className="service-row">
               <span className="sr-num">{s.num}</span>
               <h3 className="sr-title">{s.title}</h3>
               <p className="sr-desc">{s.desc}</p>
               <ul className="sr-tags">{s.tags.map(t => <li key={t}>{t}</li>)}</ul>
-              <span className="sr-arrow" aria-hidden="true">↗</span>
+              <span className="sr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
             </li>
           ))}
         </ol>
       </div>
-      <div className="service-preview" aria-hidden="true"><img alt="" /></div>
     </section>
   );
 }

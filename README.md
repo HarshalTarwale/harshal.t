@@ -54,3 +54,4 @@ npm start
 - **Motion:** Lenis runs first in the GSAP ticker, so scroll reads happen before style writes. Endless tweens (marquees, the orb) pause off screen. Hover previews only animate when they're showing.
 - **CSS** (`app/globals.css` sections 5–6): GPU layers for the scroll-driven transforms, a smaller grain layer, and a GPU-only status-dot pulse. Contact blobs pause off screen and stay still on touch devices. There are layout fixes for tablet portrait and landscape phones.
 - Card images are WebP: front 249 KB (was 1.4 MB PNG), back lossless.
+- **Hero background after a window resize:** `components/DarkVeil.jsx` creates a fresh field texture per size (an immutable texture can't be re-sized; the upstream code didn't handle that, so the hero showed only a bottom-left rectangle after the window grew).
