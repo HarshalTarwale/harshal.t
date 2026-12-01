@@ -92,30 +92,31 @@ export function LanyardStage() {
       });
     };
 
-    // the engine (three.js) is ~80 ms of script evaluation, and mounting creates the WebGL context:
-    // both wait for a still moment too
-    const prepare = () => (preparing ??= gate()
-      .then(() => (cancelled ? null : import('@/lib/lanyard')))
-      .then(async mod => {
-        if (!mod || cancelled) return;
-        // the import's evaluation and the mount each get their own frame
-        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
-        await gate();
-        if (cancelled) return;
-        api = mod.mountLanyard(stage, { ...options(small.matches, coarse), gate });
-        if (!api) return;
-        small.addEventListener('change', onSize);
-        await api.prepare();
-        if (cancelled) return;
-        ready = true;
-        play();
-      })
-      .catch(err => console.warn('Lanyard unavailable; showing the static badge.', err)));
+    // The badge engine runs in a Web Worker (lib/lanyard-client.js): loading three.js, building the
+    // lighting, compiling shaders and every frame of physics + drawing happen off the main thread, so
+    // nothing on the page can make the drop stutter. Browsers without WebGL-in-a-worker fall back to the
+    // main thread, where `gate` keeps the heavy steps to moments when the visitor isn't scrolling.
+    const prepare = () => (preparing ??= (async () => {
+      const client = await import('@/lib/lanyard-client');
+      if (cancelled) return;
+      const created = await client.mountLanyardClient(stage, { ...options(small.matches, coarse), gate });
+      if (cancelled) {
+        created?.destroy();
+        return;
+      }
+      api = created;
+      if (!api) return;
+      small.addEventListener('change', onSize);
+      await api.prepare();
+      if (cancelled) return;
+      ready = true;
+      play();
+    })().catch(err => console.warn('Lanyard unavailable; showing the static badge.', err)));
 
     // 1. a moment after the intro (never during the preloader / hero entrance), so the first
     //    look at the hero stays untouched
     const stopIntro = onIntroDone(() => {
-      const id = setTimeout(prepare, 1200);
+      const id = setTimeout(prepare, 600);
       timers.add(() => clearTimeout(id));
     });
 
@@ -160,7 +161,7 @@ export function LanyardStage() {
       aria-label="Harshal’s ID badge hanging from the tape. Drag it, throw it, or click to flip it."
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static badge, positioned by globals.css */}
-      <img className="lanyard-fallback" src="/assets/lanyard/card-front.webp" alt="" width={1536} height={2160} loading="lazy" decoding="async" />
+      <img className="lanyard-fallback" src="/assets/lanyard/card-front-sm.webp" alt="" width={720} height={1012} loading="lazy" decoding="async" />
       <span className="lanyard-hint" aria-hidden="true">{touch ? 'Tap to flip' : 'Click to flip'}</span>
     </div>
   );

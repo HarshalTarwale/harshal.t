@@ -44,11 +44,10 @@ npm start
 
 ## Performance notes (keep these when changing things)
 
-- **ID badge (lanyard):** starting three.js used to freeze the page for 1–4 s right as the card dropped. Now it prepares hidden in the background (`components/LanyardStage.tsx` → `prepare()` in `lib/lanyard.js`):
-  - It starts after the hero entrance.
-  - Its blocking steps wait for a moment when the visitor isn't scrolling.
-  - Shaders, including the lighting map's, compile with `compileAsync`, which doesn't block.
-  - `play()` starts the drop once the card is on screen and ready.
+- **ID badge (lanyard) runs in a Web Worker.** Loading three.js, building the lighting, compiling shaders, the physics and every frame of drawing happen off the main thread, so nothing on the page (scroll animations, React, the preloader) can make the card stutter:
+  - `lib/lanyard.js` is the engine, independent of the page (`createLanyard(host, …)`); `lib/lanyard.worker.js` runs it on an `OffscreenCanvas`; `lib/lanyard-client.js` is the page side (canvas, size / visibility / mouse relay) and falls back to the main thread (`mountLanyard`) in browsers that can't do WebGL in a worker.
+  - It starts a moment after the hero intro and the drop plays once the card is on screen and ready (`components/LanyardStage.tsx`).
+  - The static placeholder photo is its own GPU layer (`will-change: opacity`) so its fade-out doesn't cause a hitch, and it's a small 720 px copy (`card-front-sm.webp`).
   - `three` is pinned to `0.187.0`, because the lighting-map warm-up uses PMREMGenerator internals.
 - **Header glass:** the refraction filter is painted once, invisibly, after the intro, so the first scroll doesn't pay for compiling its shaders. Its maps and canvas re-measure once a resize settles, not on every frame.
 - **Motion:** Lenis runs first in the GSAP ticker, so scroll reads happen before style writes. Endless tweens (marquees, the orb) pause off screen. Hover previews only animate when they're showing.

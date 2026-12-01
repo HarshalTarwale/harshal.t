@@ -863,3 +863,8 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
 .contact-title { font-size: clamp(calc(44px * var(--fs)), 4.7vw, calc(92px * var(--fs))); line-height: .94; margin-top: 22px; }
 @media (max-width: 1100px) { .contact-title { font-size: clamp(calc(44px * var(--fs)), 8vw, calc(84px * var(--fs))); } }
 @media (max-width: 650px) { .contact-title { font-size: clamp(calc(40px * var(--fs)), 11vw, calc(56px * var(--fs))); } }
+
+/* The static badge photo fades out when the 3D card takes over. Without its own layer the browser
+   re-drew the whole (large, shadowed) image on every step of that fade — a ~70 ms hitch right at the
+   start of the drop. As its own layer, the fade is free. */
+.lanyard-fallback { will-change: opacity; }
