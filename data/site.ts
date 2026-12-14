@@ -2,7 +2,12 @@
 // To add a project: add an entry here and drop two screenshots in public/assets/work/
 // (name.jpg 1440×900 and name-m.jpg 390×844).
 
+export const siteUrl = 'https://harshalt.vercel.app';
+export const replyPromise = 'Replies within 24 hours';
+
 export const links = {
+  email: 'tarwaleh@gmail.com',
+  mailto: 'mailto:tarwaleh@gmail.com?subject=Project%20enquiry',
   whatsapp: 'https://wa.me/917028235485',
   whatsappNumber: '917028235485',
   linkedin: 'https://www.linkedin.com/in/harshaltarwale/',
@@ -18,7 +23,7 @@ export const navItems = [
 ] as const;
 
 export const stats = [
-  { count: 13, plus: true, label: 'Live builds on the web' },
+  { count: 15, plus: true, label: 'Websites and web apps built' },
   { count: 3, plus: false, label: 'Countries — India, UAE, UK' },
   { count: 2, plus: false, label: 'Disciplines — design and engineering' },
   { count: 1, plus: false, label: 'Point of contact — the person building it' },
@@ -85,20 +90,37 @@ export const cases: Case[] = [
     },
   },
   {
-    category: 'Luxury brand site',
-    title: 'Maison Botanique',
-    sub: 'Couture floral atelier · Dubai',
-    desc: 'A luxury florist built 1:1 from the client’s design — fonts, spacing, hover states and scroll reveals — with a typed product layer ready to plug into Shopify’s Storefront API.',
-    tags: ['Next.js', 'TypeScript', 'Tailwind v4', 'Shopify-ready'],
-    href: 'https://maisonbotanique.vercel.app/',
+    category: 'B2B ordering portal',
+    title: 'Lumina Trade',
+    sub: 'Wholesale blackout blinds',
+    desc: 'A trade-only ordering system: businesses apply, get approved and order at their own prices with live stock and PDF invoices. An admin side handles products, clients, orders, credit notes and email alerts.',
+    tags: ['Next.js', 'PostgreSQL', 'Admin panel', 'PDF invoices'],
+    href: 'https://lumina-b2b-pi.vercel.app',
     cta: 'Visit live site',
-    tint: '#141a16',
-    tint2: '#a87a55',
+    tint: '#12152e',
+    tint2: '#5563d8',
     shot: {
-      domain: 'maisonbotanique.vercel.app',
-      image: '/assets/work/maison.jpg',
-      alt: 'Maison Botanique homepage: “Where her story blossoms” over dark florals',
-      mobile: '/assets/work/maison-m.jpg',
+      domain: 'lumina-b2b-pi.vercel.app',
+      image: '/assets/work/lumina.jpg',
+      alt: 'Lumina Trade homepage: \u201cTotal blackout, at trade prices\u201d with a trade catalogue panel',
+      mobile: '/assets/work/lumina-m.jpg',
+    },
+  },
+  {
+    category: 'Business website',
+    title: 'Advenco',
+    sub: 'Blinds & shutters · United Kingdom',
+    desc: 'A site for a UK blinds and shutters business: a full product catalogue with area pages and a clear path to request a quote, built responsive for phone, tablet and desktop.',
+    tags: ['Product catalogue', 'TypeScript', 'Quote requests', 'Responsive'],
+    href: 'https://advenco.vercel.app/',
+    cta: 'Visit live site',
+    tint: '#101a2a',
+    tint2: '#c4313c',
+    shot: {
+      domain: 'advenco.vercel.app',
+      image: '/assets/work/advenco.jpg',
+      alt: 'Advenco Blinds and Shutters homepage over a warm living room',
+      mobile: '/assets/work/advenco-m.jpg',
     },
   },
   {
@@ -113,33 +135,17 @@ export const cases: Case[] = [
     tint: '#121218',
     tint2: '#ff6a1f',
   },
-  {
-    category: 'Agency redesign',
-    title: 'BackkBenchers',
-    sub: 'Marketing agency · Nagpur',
-    desc: 'A redesign with a loud, high-energy identity — “Marketing, but make it fun” — and results-led copy across performance marketing, outdoor and social media services.',
-    tags: ['Brand-led UI', 'Copy & layout', 'Development'],
-    href: 'https://harshaltarwale.github.io/BB--design-v2/',
-    cta: 'Visit live site',
-    tint: '#1c1410',
-    tint2: '#e8392a',
-    shot: {
-      domain: 'backkbenchers',
-      image: '/assets/work/backkbenchers.jpg',
-      alt: 'BackkBenchers homepage: “You lean back. We run the whole show.”',
-      mobile: '/assets/work/backkbenchers-m.jpg',
-    },
-  },
 ];
 
+// Selected for what they show a client. Student-style clones and coursework stay on GitHub only.
 export const moreBuilds = [
-  { n: '05', name: 'Tech Monkeys', sector: 'Digital studio · Dubai', stack: 'Next.js · TypeScript', href: 'https://tech-monkeys.vercel.app/', image: '/assets/work/techmonkeys.jpg' },
-  { n: '06', name: 'Da Realty', sector: 'Luxury real estate · Dubai', stack: 'Next.js · TypeScript', href: 'https://da-reality.vercel.app', image: '/assets/work/dareality.jpg' },
-  { n: '07', name: 'Dimera', sector: 'Beauty atelier', stack: 'Next.js · TypeScript', href: 'https://dimera.vercel.app/', image: '/assets/work/dimera.jpg' },
-  { n: '08', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'Next.js · TypeScript', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
-  { n: '09', name: 'Advenco', sector: 'Blinds & shutters · UK', stack: 'Next.js · TypeScript', href: 'https://advenco.vercel.app/', image: '/assets/work/advenco.jpg' },
-  { n: '10', name: 'PPE Compliance', sector: 'AI safety monitoring', stack: 'YOLOv8 · FastAPI · React', href: 'https://frontend-flax-chi-52.vercel.app/', image: '/assets/work/ppe.jpg' },
-  { n: '11', name: 'Vedic Group', sector: 'Education', stack: 'React · Vite', href: 'https://harshaltarwale.github.io/Vedic-Group-of-Institutions/', image: '/assets/work/vedic.jpg' },
+  { n: '05', name: 'Maison Botanique', sector: 'Luxury florist · Dubai', stack: 'Next.js · TypeScript', href: 'https://maisonbotanique.vercel.app/', image: '/assets/work/maison.jpg' },
+  { n: '06', name: 'Tech Monkeys', sector: 'Digital studio · Dubai', stack: 'Next.js · TypeScript', href: 'https://tech-monkeys.vercel.app/', image: '/assets/work/techmonkeys.jpg' },
+  { n: '07', name: 'Da Realty', sector: 'Luxury real estate · Dubai', stack: 'Next.js · TypeScript', href: 'https://da-reality.vercel.app', image: '/assets/work/dareality.jpg' },
+  { n: '08', name: 'PPE Compliance', sector: 'AI safety monitoring · Team project', stack: 'YOLOv8 · FastAPI · React', href: 'https://frontend-flax-chi-52.vercel.app/', image: '/assets/work/ppe.jpg' },
+  { n: '09', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'Next.js · TypeScript', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
+  { n: '10', name: 'BackkBenchers', sector: 'Agency redesign · Nagpur', stack: 'Design · Development', href: 'https://harshaltarwale.github.io/BB--design-v2/', image: '/assets/work/backkbenchers.jpg' },
+  { n: '11', name: 'Dimera', sector: 'Beauty atelier', stack: 'Next.js · TypeScript', href: 'https://dimera.vercel.app/', image: '/assets/work/dimera.jpg' },
 ] as const;
 
 export const processSteps = [

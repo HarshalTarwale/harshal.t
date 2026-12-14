@@ -10,42 +10,42 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/assets/font-1.ttf) format('truetype');
+  src: url(/assets/font-1.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/assets/font-2.ttf) format('truetype');
+  src: url(/assets/font-2.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Onest';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/assets/font-3.ttf) format('truetype');
+  src: url(/assets/font-3.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Onest';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/assets/font-4.ttf) format('truetype');
+  src: url(/assets/font-4.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Onest';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/assets/font-5.ttf) format('truetype');
+  src: url(/assets/font-5.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Syne';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/assets/font-6.ttf) format('truetype');
+  src: url(/assets/font-6.woff2) format('woff2');
 }
 /* Syne variable (400–800) for display type beyond the hero's 700 cut. */
 @font-face {

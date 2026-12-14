@@ -64,7 +64,7 @@ export function HeroArt() {
   return (
     <div className="hero-art" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element -- art-directed fallback, sized by hero.css */}
-      <img className="hero-fallback" src="/assets/background.webp" alt="" fetchPriority="high" />
+      <img className="hero-fallback" src="/assets/background.webp" alt="" fetchPriority="low" />
       <canvas className="hero-gl" />
       {mode === 'veil' && (
         <div className={`hero-bg hero-bg--veil${on ? ' is-on' : ''}`}>

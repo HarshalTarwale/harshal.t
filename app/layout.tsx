@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import { siteUrl } from '@/data/site';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: '/' },
+  twitter: { card: 'summary_large_image' },
   title: 'Harshal Tarwale — Full Stack Developer & UI/UX Designer',
   description:
     'Harshal Tarwale — Full Stack Developer & UI/UX Designer. Websites, online stores and web apps, from the first Figma frame to the final deploy. Based in Nagpur, building for India, Dubai and the UK.',
@@ -9,6 +13,8 @@ export const metadata: Metadata = {
     title: 'Harshal Tarwale — Let’s make your website iconic.',
     description: 'Full Stack Developer & UI/UX Designer. One person, zero handoff — from Figma to a fast, secure, live product.',
     type: 'website',
+    url: '/',
+    siteName: 'harshal.t',
   },
   icons: { icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' } },
 };

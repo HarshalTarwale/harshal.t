@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cases, links, moreBuilds, processSteps, services, stats } from '@/data/site';
+import { cases, links, moreBuilds, processSteps, replyPromise, services, stats } from '@/data/site';
 import { Btn } from './Btn';
 import { Clock } from './Clock';
 import { HeroArt } from './HeroArt';
@@ -24,13 +24,13 @@ export function Hero() {
           <span className="hl hl-2"><span className="hl-mask"><span className="hl-in"><span className="hl-word">Website</span> <span className="hl-word">iconic.</span></span></span></span>
         </h1>
         <div className="hero-actions">
-          <Btn href="#contact" label="Start a project" className="btn--fire magnetic" />
-          <Btn href="#work" label="See my work" icon="right" className="btn--ghost magnetic" after={<sup className="btn-count">11</sup>} />
+          <Btn href="#contact" label="Get a free quote" className="btn--fire magnetic" />
+          <Btn href="#work" label="See the work" icon="right" className="btn--ghost magnetic" after={<sup className="btn-count">{cases.length + moreBuilds.length}</sup>} />
         </div>
       </div>
 
       <div className="hero-meta">
-        <p className="hero-avail"><span className="status-dot" aria-hidden="true" /> Open for new projects · 2026</p>
+        <p className="hero-avail"><span className="status-dot" aria-hidden="true" /> {replyPromise}</p>
         <a className="hero-scroll" href="#about" aria-label="Scroll to the next section"><span>Scroll</span><i aria-hidden="true" /></a>
       </div>
     </section>
@@ -66,13 +66,13 @@ export function About() {
           <h2 id="about-title" className="sr-only">About Harshal</h2>
           <p className="statement" data-blur-reveal="">
             I’m Harshal — a designer who codes, and a developer who designs.
-            I take your idea from the first <span className="chip-img"><img src="/assets/work/maison.jpg" alt="" loading="lazy" /></span> Figma frame to a fast, secure, <em>live</em> product: websites, online stores and web apps for brands in India, Dubai and the UK.
-            One person. <span className="chip-img"><img src="/assets/work/erayah.jpg" alt="" loading="lazy" /></span> Zero handoff. Nothing lost in <em>translation.</em>
+            I take your idea from the first <span className="chip-img"><img src="/assets/work/maison-chip.jpg" alt="" loading="lazy" /></span> Figma frame to a fast, secure, <em>live</em> product: websites, online stores and web apps for brands in India, Dubai and the UK.
+            One person. <span className="chip-img"><img src="/assets/work/erayah-chip.jpg" alt="" loading="lazy" /></span> Zero handoff. Nothing lost in <em>translation.</em>
           </p>
           <div className="about-foot">
             <a className="link-arrow magnetic" href="#work"><span>See what I’ve shipped</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
             <p className="about-meta">
-              <span><span className="status-dot" aria-hidden="true" /> Open for new projects</span>
+              <span><span className="status-dot" aria-hidden="true" /> {replyPromise}</span>
               <span>Nagpur, India · <Clock tz="Asia/Kolkata" /> IST</span>
             </p>
           </div>
@@ -162,7 +162,7 @@ export function Work() {
           <p className="label" data-scramble="">(03) — Selected work</p>
           <h2 id="work-title" className="display" data-split="">Work that <em>works.</em></h2>
         </div>
-        <p className="section-lede">Brands, stores and products live on the web right now. A few favourites — each one designed and built end to end.</p>
+        <p className="section-lede">Brands, stores and products live on the web right now. A few favourites, from storefronts to full business systems.</p>
       </div>
 
       <div className="stack">

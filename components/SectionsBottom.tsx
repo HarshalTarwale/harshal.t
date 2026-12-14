@@ -97,6 +97,7 @@ export function Why() {
 
 const contactLinks = [
   { label: 'WhatsApp', href: links.whatsapp },
+  { label: 'Email', href: links.mailto },
   { label: 'LinkedIn', href: links.linkedin },
   { label: 'Instagram', href: links.instagram },
   { label: 'GitHub', href: links.github },
@@ -110,10 +111,10 @@ export function Contact() {
         <div className="contact-copy">
           <p className="label label--dark" data-scramble="">(06) — Your next big thing</p>
           <h2 id="contact-title" className="contact-title" data-split="">Let’s make your website <em>iconic.</em></h2>
-          <p className="contact-lede">A fresh idea, an ambitious rebuild, or something you can’t quite put into words yet. Tell me about it — we’ll start there.</p>
+          <p className="contact-lede">A fresh idea, an ambitious rebuild, or something you can’t quite put into words yet. Tell me about it — you’ll get a reply within 24 hours.</p>
           <ul className="contact-links">
             {contactLinks.map(l => (
-              <li key={l.label}><a href={l.href} target="_blank" rel="noopener noreferrer"><span>{l.label}</span><span aria-hidden="true">↗</span></a></li>
+              <li key={l.label}><a href={l.href} {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}><span>{l.label}</span><span aria-hidden="true">↗</span></a></li>
             ))}
           </ul>
         </div>
@@ -137,6 +138,7 @@ export function Footer() {
           <a href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={links.mailto}>{links.email}</a>
         </div>
         <div className="footer-col">
           <p className="label">Local time</p>

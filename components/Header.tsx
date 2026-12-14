@@ -38,7 +38,7 @@ export function Header() {
         </nav>
         <Btn
           href="#contact"
-          label="Let’s talk"
+          label="Get a quote"
           className="btn--fire header-cta"
           before={<span className="nav-glass" aria-hidden="true" />}
         />
