@@ -958,3 +958,10 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
   .project-options span { min-height: 44px; display: flex; align-items: center; padding: 10px 16px; }
   .brief input:not([type=radio]), .brief textarea { font-size: 16px; }
 }
+
+/* Touch devices can't hover: swap hover-only hints */
+.only-touch { display: none; }
+@media (hover: none) {
+  .only-hover { display: none; }
+  .only-touch { display: inline; }
+}
