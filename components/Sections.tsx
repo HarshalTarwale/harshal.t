@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cases, links, moreBuilds, processSteps, replyPromise, services, stats } from '@/data/site';
+import { cases, links, moreBuilds, pricingNote, processSteps, replyPromise, services, stats } from '@/data/site';
 import { Btn } from './Btn';
 import { Clock } from './Clock';
 import { HeroArt } from './HeroArt';
@@ -18,14 +18,15 @@ export function Hero() {
       <HeroArt />
 
       <div className="hero-content">
-        <a className="wordmark" href="#top" aria-label="Harshal Tarwale home">harshal.t</a>
+        <a className="wordmark" href="#top" aria-label="harshal.t — Harshal Tarwale, home">harshal.t</a>
         <h1 className="hero-title" id="hero-heading">
           <span className="hl hl-1"><span className="hl-mask"><span className="hl-in">Let’s make your</span></span></span>
           <span className="hl hl-2"><span className="hl-mask"><span className="hl-in"><span className="hl-word">Website</span> <span className="hl-word">iconic.</span></span></span></span>
         </h1>
+        <p className="hero-sub">Websites, online stores and business systems for brands in India, the UAE and the UK — designed and built by one person.</p>
         <div className="hero-actions">
           <Btn href="#contact" label="Get a free quote" className="btn--fire magnetic" />
-          <Btn href="#work" label="See the work" icon="right" className="btn--ghost magnetic" after={<sup className="btn-count">{cases.length + moreBuilds.length}</sup>} />
+          <Btn href="#work" label="See the work" icon="right" className="btn--ghost magnetic" after={<sup className="btn-count" aria-hidden="true">{cases.length + moreBuilds.length}</sup>} />
         </div>
       </div>
 
@@ -106,12 +107,17 @@ export function Services() {
             <li key={s.num} className="service-row">
               <span className="sr-num">{s.num}</span>
               <h3 className="sr-title">{s.title}</h3>
+              <p className="sr-price"><span>Starting from</span> {s.from}</p>
               <p className="sr-desc">{s.desc}</p>
               <ul className="sr-tags">{s.tags.map(t => <li key={t}>{t}</li>)}</ul>
               <span className="sr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
             </li>
           ))}
         </ol>
+        <div className="services-foot">
+          <p className="services-note">{pricingNote}</p>
+          <a className="link-arrow" href="#contact"><span>Get your fixed quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+        </div>
       </div>
     </section>
   );

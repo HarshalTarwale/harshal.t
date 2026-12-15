@@ -109,7 +109,7 @@ export function Contact() {
       <div className="contact-bg" aria-hidden="true"><i className="blob b1" /><i className="blob b2" /><i className="blob b3" /></div>
       <div className="wrap contact-grid">
         <div className="contact-copy">
-          <p className="label label--dark" data-scramble="">(06) — Your next big thing</p>
+          <p className="label label--dark" data-scramble="">(07) — Your next big thing</p>
           <h2 id="contact-title" className="contact-title" data-split="">Let’s make your website <em>iconic.</em></h2>
           <p className="contact-lede">A fresh idea, an ambitious rebuild, or something you can’t quite put into words yet. Tell me about it — you’ll get a reply within 24 hours.</p>
           <ul className="contact-links">
@@ -130,7 +130,7 @@ export function Footer() {
       <div className="wrap footer-top">
         <div className="footer-col">
           <p className="label">Menu</p>
-          <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Connect</a>
+          <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Connect</a>
         </div>
         <div className="footer-col">
           <p className="label">Socials</p>

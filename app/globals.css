@@ -868,3 +868,93 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
    re-drew the whole (large, shadowed) image on every step of that fade — a ~70 ms hitch right at the
    start of the drop. As its own layer, the fade is free. */
 .lanyard-fallback { will-change: opacity; }
+
+/* ==========================================================================
+   9. Conversion pass — headline line, prices, FAQ, phone quick-contact bar.
+   Built only from the existing tokens: fonts, fire gradient, mono labels, rules, easing.
+   ========================================================================== */
+
+/* hero: one line under the headline — who it's for and what you get */
+.hero-sub { margin: 26px 0 0; max-width: calc(560px * var(--fs)); font-family: var(--ui); font-size: clamp(calc(15px * var(--fs)), 1.2vw, calc(19px * var(--fs))); line-height: 1.55; color: rgba(248,244,238,.78); text-wrap: pretty; }
+.hero-sub + .hero-actions { margin-top: 34px; }
+@media (max-width: 650px) {
+  .hero-sub { margin-top: 18px; font-size: 15px; max-width: 34ch; }
+  .hero-sub + .hero-actions { margin-top: 26px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: 480px; } /* room for the extra line above the bottom row */
+  .hero-sub { margin-top: 10px; font-size: 13.5px; max-width: 60ch; }
+  .hero-sub + .hero-actions { margin-top: 16px; }
+}
+
+/* services: starting price in each row (under the title), plus a note + link under the list */
+.service-row { grid-template-areas: "num title desc arrow" "num price tags arrow"; }
+.sr-price { grid-area: price; align-self: end; margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(calc(19px * var(--fs)), 1.55vw, calc(27px * var(--fs))); letter-spacing: -.03em; line-height: 1; color: #0d0c0b; transition: color .4s, transform .55s var(--ease-out); }
+.sr-price span { display: block; margin-bottom: 8px; font-family: var(--mono); font-weight: 500; font-size: calc(10px * var(--fs)); letter-spacing: .07em; text-transform: uppercase; color: #8a867e; transition: color .4s; }
+@media (hover: hover) {
+  .service-row:hover .sr-price { color: #f8f8f5; transform: translateX(16px); }
+  .service-row:hover .sr-price span { color: var(--hot); }
+}
+.services-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 40px; margin-top: clamp(36px, 4vw, 56px); }
+.services-note { margin: 0; max-width: calc(520px * var(--fs)); font-family: var(--ui); font-size: calc(14.5px * var(--fs)); line-height: 1.6; color: #5d5a53; }
+.services .link-arrow { margin-top: 0; color: #0d0c0b; border-color: rgba(13,12,11,.25); }
+.services .link-arrow:hover { border-color: var(--hot); }
+@media (max-width: 1100px) { .service-row { grid-template-areas: "num title arrow" "num price arrow" "num desc arrow" "num tags arrow"; } }
+@media (max-width: 650px) { .service-row { grid-template-areas: "num title" "num price" "num desc" "num tags"; } .sr-price { font-size: 20px; } }
+
+/* FAQ: same vocabulary as the Services rows — mono number, Syne line, fire circle, fire rule */
+.faq { background: #000; }
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 110px); align-items: start; }
+.faq-aside { position: sticky; top: 120px; }
+.faq-aside .display { font-size: clamp(calc(44px * var(--fs)), 5.2vw, calc(96px * var(--fs))); }
+.faq-aside .display em { background: var(--fire-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.faq-aside .link-arrow { margin-top: 36px; }
+.faq-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.faq-item { position: relative; border-top: 1px solid rgba(255,255,255,.12); }
+.faq-item::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fire); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out); z-index: 1; }
+.faq-item.is-open::after { transform: scaleX(1); }
+.faq-h { margin: 0; font: inherit; }
+.faq-q { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) 46px; gap: 18px; align-items: center; padding: clamp(22px, 2.2vw, 32px) 0; background: none; border: 0; color: #f1eee8; text-align: left; cursor: pointer; }
+.faq-n { font-family: var(--mono); font-size: calc(11px * var(--fs)); color: #77746d; transition: color .3s; }
+.faq-text { font-family: var(--display); font-weight: 700; font-size: clamp(calc(20px * var(--fs)), 1.75vw, calc(32px * var(--fs))); line-height: 1.15; letter-spacing: -.035em; transition: transform .55s var(--ease-out); }
+.faq-icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); color: #f1eee8; background-origin: border-box; transition: transform .6s var(--ease-out), background .4s, border-color .4s, color .4s; }
+.faq-icon i { position: absolute; width: 14px; height: 1.6px; border-radius: 2px; background: currentColor; }
+.faq-icon i + i { transform: rotate(90deg); }
+.faq-item.is-open .faq-icon { transform: rotate(135deg); background-image: var(--fire-text); border-color: transparent; color: #0b0a09; box-shadow: 0 8px 26px -8px rgba(255, 90, 31, .55); }
+.faq-item.is-open .faq-n { color: var(--hot); }
+@media (hover: hover) {
+  .faq-q:hover .faq-text { transform: translateX(10px); }
+  .faq-q:hover .faq-n { color: var(--hot); }
+  .faq-q:hover .faq-icon { border-color: rgba(255,255,255,.5); }
+}
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
+.faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+.faq-a-in { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .6s; }
+.faq-item.is-open .faq-a-in { visibility: visible; transition-delay: 0s; }
+.faq-a p { margin: 0; padding: 0 64px clamp(24px, 2.4vw, 34px) 66px; max-width: calc(700px * var(--fs)); font-family: var(--ui); font-size: calc(15.5px * var(--fs)); line-height: 1.7; color: var(--text-dim); opacity: 0; transform: translateY(-8px); transition: opacity .4s, transform .6s var(--ease-out); }
+.faq-item.is-open .faq-a p { opacity: 1; transform: none; transition-delay: .12s; }
+@media (max-width: 1100px) { .faq-grid { grid-template-columns: 1fr; } .faq-aside { position: static; } }
+@media (max-width: 650px) {
+  .faq-q { grid-template-columns: 30px minmax(0, 1fr) 40px; gap: 12px; padding: 22px 0; }
+  .faq-text { font-size: 19px; }
+  .faq-icon { width: 40px; height: 40px; }
+  .faq-a p { padding: 0 0 24px 42px; font-size: 15px; }
+}
+
+/* phones: quick-contact bar (quote + WhatsApp) where the thumb rests */
+.sticky-cta { display: none; }
+@media (max-width: 767px) {
+  .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; isolation: isolate;
+    opacity: 0; visibility: hidden; transform: translateY(150%); transition: transform .6s var(--ease-out), opacity .4s ease, visibility 0s .6s; }
+  .sticky-cta.is-shown { opacity: 1; visibility: visible; transform: none; transition: transform .6s var(--ease-out), opacity .4s ease, visibility 0s; }
+  .sticky-cta__glass.nav-glass { opacity: 1; transform: none; background: rgba(12, 10, 9, .62); }
+  .sticky-cta .btn.sticky-cta__quote { flex: 1; --h: 50px; --dot: 40px; }
+  .sticky-cta__wa { flex-shrink: 0; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+  .sticky-cta__wa img { width: 22px; height: 22px; }
+}
+
+/* phones: contact form — finger-sized choices, no zoom-on-focus */
+@media (max-width: 650px) {
+  .project-options span { min-height: 44px; display: flex; align-items: center; padding: 10px 16px; }
+  .brief input:not([type=radio]), .brief textarea { font-size: 16px; }
+}

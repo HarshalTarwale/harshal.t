@@ -94,7 +94,7 @@ export function initMotion(): () => void {
   }, { signal });
 
   // ---------- Preloader → hero entrance ----------
-  const heroItems = ['.header nav a', '.wordmark', '.hero-actions > *', '.hero-meta > *', '.social-rail a'].flatMap(sel => $$(sel));
+  const heroItems = ['.header nav a', '.wordmark', '.hero-sub', '.hero-actions > *', '.hero-meta > *', '.social-rail a'].flatMap(sel => $$(sel));
   const titleLines = $$('.hero-title .hl-in');
   let failsafe = 0;
 
@@ -103,7 +103,8 @@ export function initMotion(): () => void {
     gsap.set(titleLines, { yPercent: 110, rotate: 2.5, transformOrigin: '0% 100%' });
     lenis.stop();
 
-    const fast = root.classList.contains('return-visit');
+    // phones get the short intro: most visitors arrive there from a shared link and shouldn't wait
+    const fast = root.classList.contains('return-visit') || window.matchMedia('(max-width: 767px)').matches;
     const counter = { v: 0 };
     const countEl = preloader?.querySelector('.count-num');
     const barEl = preloader?.querySelector<HTMLElement>('.preloader-bar');
@@ -218,7 +219,7 @@ export function initMotion(): () => void {
   add(() => {
     const statement = $('[data-blur-reveal]');
     if (statement) {
-      const split = SplitText.create(statement, { type: 'words', wordsClass: 'bw' });
+      const split = SplitText.create(statement, { type: 'words', wordsClass: 'bw', aria: 'none' }) /* words stay real text: screen readers read them normally */;
       // fully sharp by the time the paragraph's centre reaches mid-screen, so it can be read in full
       gsap.fromTo(split.words, { opacity: 0.12, filter: 'blur(7px)' }, {
         opacity: 1, filter: 'blur(0px)', ease: 'none', stagger: 0.1,
@@ -308,6 +309,9 @@ export function initMotion(): () => void {
         .from(app.querySelectorAll('.app-chart i'), { scaleY: 0, transformOrigin: 'bottom', duration: 1, ease: 'expo.out', stagger: 0.05 }, '<.1')
         .from(app.querySelectorAll('.app-ledger p'), { x: -16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '<.2');
     }
+    gsap.from('.services-foot', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.services-foot', start: 'top 92%', once: true } });
+    gsap.from('.faq-item', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.faq-list', start: 'top 85%', once: true } });
+    gsap.from('.faq-aside > :not(.label):not(.display)', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.faq-aside', start: 'top 80%', once: true } });
     gsap.from('.index-list li', { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: '.index-list', start: 'top 85%', once: true } });
   });
 
@@ -360,9 +364,11 @@ export function initMotion(): () => void {
     const original = word.textContent ?? '';
     const letters = [...(finePointer ? original : 'Tap me')];
     word.textContent = '';
-    word.setAttribute('aria-label', letters.join(''));
+    // letters are hidden from screen readers; one visually hidden copy carries the words
+    const spoken = document.createElement('span'); spoken.className = 'sr-only'; spoken.textContent = letters.join('').replace(/\u00a0/g, ' ');
     letters.forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch === ' ' ? ' ' : ch; word.append(s); });
-    undo.push(() => { word.textContent = original; word.removeAttribute('aria-label'); });
+    word.append(spoken);
+    undo.push(() => { word.textContent = original; });
     const chars = word.querySelectorAll('.ch');
     const bounce = () => gsap.fromTo(chars, { y: 0, rotate: 0 }, { keyframes: [{ y: -34, rotate: () => gsap.utils.random(-14, 14), duration: 0.28, ease: 'power2.out' }, { y: 0, rotate: 0, duration: 0.9, ease: 'elastic.out(1, .35)' }], stagger: 0.035, overwrite: true });
     play.addEventListener('pointerenter', bounce, { signal });

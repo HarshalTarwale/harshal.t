@@ -35,24 +35,67 @@ export const services = [
     title: 'UI/UX Design',
     desc: 'Clear user journeys, wireframes and polished Figma design systems — designed with the build already in mind.',
     tags: ['Figma', 'Prototyping', 'Design systems', 'Mobile-first'],
+    from: '₹15,000',
   },
   {
     num: '02',
     title: 'Websites',
     desc: 'Fast, responsive brand sites and landing pages with motion that feels expensive and SEO that gets you found.',
     tags: ['Next.js', 'React', 'GSAP', 'SEO'],
+    from: '₹25,000',
   },
   {
     num: '03',
     title: 'E-commerce',
     desc: 'Online stores built around your brand — collections, product pages and carts, ready for Shopify or a custom checkout.',
     tags: ['Storefronts', 'Shopify-ready', 'Headless', 'Catalogues'],
+    from: '₹50,000',
   },
   {
     num: '04',
     title: 'Web apps & dashboards',
     desc: 'Full-stack products — auth, databases, APIs, admin panels and real-time dashboards. Secure, typed and tested.',
     tags: ['TypeScript', 'PostgreSQL', 'APIs', 'Real-time'],
+    from: '₹1,00,000',
+  },
+] as const;
+
+// Starting prices: what a small, well-scoped project costs. Every project still gets a fixed quote.
+export const pricingNote = 'Starting prices for a well-scoped project. You get a fixed quote after a free 15-minute call — no hourly surprises.';
+
+// FAQ — answers the doubts a client has before messaging. Keep these promises true.
+export const faqs = [
+  {
+    q: 'How much will my project cost?',
+    a: 'Websites start at ₹25,000, online stores at ₹50,000 and web apps at ₹1,00,000. After a free 15-minute call you get a fixed quote with a clear scope — the price you agree is the price you pay. Share your budget in the brief and you’ll get an honest answer on what fits.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'Most websites go live in 2–4 weeks, online stores in 3–6 weeks, and web apps in 6–12 weeks depending on features. You get the timeline with the quote, plus a staging link to check progress before anything goes live.',
+  },
+  {
+    q: 'How do payments work?',
+    a: '50% to start and 50% before launch. Larger builds are split into milestones, so you only pay for work you’ve seen. Clients outside India get the quote and payment details in their own currency.',
+  },
+  {
+    q: 'How many changes can I ask for?',
+    a: 'Two rounds of changes on the design, and one more round on the staging site before launch. That covers almost every project — anything bigger is agreed with you first, never added silently to the bill.',
+  },
+  {
+    q: 'Will I own the website?',
+    a: 'Yes, completely. The code, the Figma files, the domain and the hosting accounts are handed over to you at launch. No lock-in.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'You get 30 days of free bug fixes and a short walkthrough of how to update your site. After that, a small monthly care plan is available for updates and new pages — optional, never required.',
+  },
+  {
+    q: 'What do I need to give you?',
+    a: 'Your logo and any brand material you have, plus rough content. No copy or design yet? That’s fine — the Discover and Design steps cover it.',
+  },
+  {
+    q: 'Do you work with clients outside India?',
+    a: 'Yes — clients in India, the UAE and the UK. Updates come on WhatsApp or email every few days, and call times are agreed around your time zone.',
   },
 ] as const;
 
