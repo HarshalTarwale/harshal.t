@@ -183,12 +183,12 @@ export const cases: Case[] = [
 // Selected for what they show a client. Student-style clones and coursework stay on GitHub only.
 export const moreBuilds = [
   { n: '05', name: 'Maison Botanique', sector: 'Luxury florist · Dubai', stack: 'Next.js · TypeScript', href: 'https://maisonbotaniqueflowers.com/', image: '/assets/work/maison.jpg' },
-  { n: '06', name: 'BackkBenchers', sector: 'Agency redesign · Nagpur', stack: 'Design · Development', href: 'https://harshaltarwale.github.io/BB--design-v2/', image: '/assets/work/backkbenchers.jpg' },
-  { n: '07', name: 'Tech Monkeys', sector: 'Digital studio · Dubai', stack: 'Next.js · TypeScript', href: 'https://tech-monkeys.vercel.app/', image: '/assets/work/techmonkeys.jpg' },
-  { n: '08', name: 'Da Realty', sector: 'Luxury real estate · Dubai', stack: 'Next.js · TypeScript', href: 'https://da-reality.vercel.app', image: '/assets/work/dareality.jpg' },
-  { n: '09', name: 'PPE Compliance', sector: 'AI safety monitoring · Team project', stack: 'YOLOv8 · FastAPI · React', href: 'https://frontend-flax-chi-52.vercel.app/', image: '/assets/work/ppe.jpg' },
-  { n: '10', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'Next.js · TypeScript', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
-  { n: '11', name: 'Dimera', sector: 'Beauty atelier', stack: 'Next.js · TypeScript', href: 'https://dimera.vercel.app/', image: '/assets/work/dimera.jpg' },
+  { n: '06', name: 'Tech Monkeys', sector: 'Digital studio · Dubai', stack: 'Next.js · TypeScript', href: 'https://www.techmonkey.space/', image: '/assets/work/techmonkeys.jpg' },
+  { n: '07', name: 'Da Realty', sector: 'Luxury real estate · Dubai', stack: 'Next.js · TypeScript', href: 'https://www.distinctaddress.com/', image: '/assets/work/dareality.jpg' },
+  { n: '08', name: 'Dimera', sector: 'Beauty atelier', stack: 'Next.js · TypeScript', href: 'https://erabeauty.com/', image: '/assets/work/dimera.jpg' },
+  { n: '09', name: 'BackkBenchers', sector: 'Agency redesign · Nagpur', stack: 'Design · Development', href: 'https://harshaltarwale.github.io/BB--design-v2/', image: '/assets/work/backkbenchers.jpg' },
+  { n: '10', name: 'PPE Compliance', sector: 'AI safety monitoring · Team project', stack: 'YOLOv8 · FastAPI · React', href: 'https://frontend-flax-chi-52.vercel.app/', image: '/assets/work/ppe.jpg' },
+  { n: '11', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'Next.js · TypeScript', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
 ] as const;
 
 export const processSteps = [
