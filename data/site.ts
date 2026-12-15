@@ -119,8 +119,8 @@ export const cases: Case[] = [
     category: 'E-commerce',
     title: 'ERAYAH',
     sub: 'Contemporary jadau jewellery · Mumbai',
-    desc: 'A heritage jewellery label needed a store that feels like a boutique, not a catalogue. I designed and built the full collection experience — chandbalis to kadas — with dedicated collection and product pages.',
-    tags: ['UI/UX design', 'Development', 'Product pages'],
+    desc: 'A heritage jewellery label needed a store that feels like a boutique, not a catalogue. I designed the full collection experience — chandbalis to kadas — with dedicated collection and product pages.',
+    tags: ['UI/UX design', 'Product pages'],
     href: 'https://erayah-design.vercel.app',
     cta: 'Visit live site',
     tint: '#2a1320',
@@ -186,9 +186,9 @@ export const moreBuilds = [
   { n: '06', name: 'Tech Monkeys', sector: 'Digital studio · Dubai', stack: 'Next.js · TypeScript', href: 'https://www.techmonkey.space/', image: '/assets/work/techmonkeys.jpg' },
   { n: '07', name: 'Da Realty', sector: 'Luxury real estate · Dubai', stack: 'Next.js · TypeScript', href: 'https://www.distinctaddress.com/', image: '/assets/work/dareality.jpg' },
   { n: '08', name: 'Dimera', sector: 'Beauty atelier', stack: 'Next.js · TypeScript', href: 'https://erabeauty.com/', image: '/assets/work/dimera.jpg' },
-  { n: '09', name: 'BackkBenchers', sector: 'Agency redesign · Nagpur', stack: 'Design · Development', href: 'https://harshaltarwale.github.io/BB--design-v2/', image: '/assets/work/backkbenchers.jpg' },
+  { n: '09', name: 'BackkBenchers', sector: 'Agency redesign · Nagpur', stack: 'UI/UX design', href: 'https://harshaltarwale.github.io/BB--design-v2/', image: '/assets/work/backkbenchers.jpg' },
   { n: '10', name: 'PPE Compliance', sector: 'AI safety monitoring · Team project', stack: 'YOLOv8 · FastAPI · React', href: 'https://frontend-flax-chi-52.vercel.app/', image: '/assets/work/ppe.jpg' },
-  { n: '11', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'Next.js · TypeScript', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
+  { n: '11', name: 'Khakhra Republic', sector: 'D2C snacks · UAE', stack: 'UI/UX design', href: 'https://crunch-two-psi.vercel.app/', image: '/assets/work/crunch.jpg' },
 ] as const;
 
 export const processSteps = [
