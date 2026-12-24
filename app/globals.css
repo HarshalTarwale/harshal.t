@@ -295,7 +295,7 @@ html.js.motion .preloader {
   font-family: Onest, Inter, sans-serif; font-weight: 500; font-size: calc(16px * var(--fs)); letter-spacing: -.015em; color: rgba(250, 246, 240, .74); white-space: nowrap; text-shadow: 0 1px 10px rgba(0,0,0,.35);
   transition: opacity .45s ease, transform .7s var(--ease-out), visibility 0s .7s, color .3s; }
 .header-logo .nav-glass { opacity: 0; }
-.header.is-scrolled .header-logo .nav-glass { opacity: .5; }
+.header.is-scrolled .header-logo .nav-glass { opacity: 1; }
 .header-logo:hover, .header-logo:focus-visible { color: #fff6ee; }
 .header-logo:focus-visible { outline: 2px solid #ff8a3d; outline-offset: 3px; }
 .header.on-light .header-logo { color: rgba(26, 18, 12, .66); text-shadow: 0 1px 8px rgba(255,255,255,.5); }
@@ -322,23 +322,27 @@ html.js.motion .preloader {
 /* the capsule: clear glass, no tint — only light on its edges (React Bits Glass Surface look).
    .is-refractive (Chromium) bends what's behind it through the SVG filters built in gooey-nav.js */
 .nav-glass { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transform: scale(.94);
-  -webkit-backdrop-filter: blur(10px) saturate(1.5) brightness(1.06); backdrop-filter: blur(10px) saturate(1.5) brightness(1.06);
-  background: linear-gradient(135deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 64%, rgba(255,255,255,.04) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.08); backdrop-filter: blur(18px) saturate(1.7) brightness(1.08);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,0) 60%, rgba(255,255,255,.07) 100%),
+    rgba(255,255,255,.07);
   box-shadow:
-    inset 0 1px 0 0 rgba(255,255,255,.32),
-    inset 0 -1px 0 0 rgba(255,255,255,.08),
-    inset 0 0 2px 1px rgba(255,255,255,.26),
-    inset 0 0 12px 3px rgba(255,255,255,.07),
+    inset 0 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 0 rgba(255,255,255,.16),
+    inset 0 0 0 1px rgba(255,255,255,.12),
+    inset 0 0 14px 3px rgba(255,255,255,.1),
     0 4px 16px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.12), 0 16px 56px rgba(0,0,0,.14);
   transition: opacity .5s ease, transform .6s var(--ease-out); }
 .is-refractive .nav-glass {
-  -webkit-backdrop-filter: var(--glass-filter) blur(6px) saturate(1.4); backdrop-filter: var(--glass-filter) blur(6px) saturate(1.4);
-  background: rgba(10, 9, 8, .16); /* neutral veil (no hue) so labels read over busy content */
+  -webkit-backdrop-filter: var(--glass-filter) blur(14px) saturate(1.7) brightness(1.08); backdrop-filter: var(--glass-filter) blur(14px) saturate(1.7) brightness(1.08);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.03) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 100%),
+    rgba(14, 12, 10, .2); /* frosted veil so labels stay readable over busy content */
   box-shadow:
-    inset 0 0 2px 1px rgba(255,255,255,.35),
-    inset 0 0 10px 4px rgba(255,255,255,.15),
-    inset 0 1px 0 0 rgba(255,255,255,.3),
-    inset 0 4px 16px rgba(17,17,26,.05), inset 0 8px 24px rgba(17,17,26,.05), inset 0 16px 56px rgba(17,17,26,.05),
+    inset 0 1px 0 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 0 rgba(255,255,255,.14),
+    inset 0 0 2px 1px rgba(255,255,255,.4),
+    inset 0 0 12px 4px rgba(255,255,255,.14),
     0 4px 16px rgba(0,0,0,.1), 0 8px 24px rgba(0,0,0,.1), 0 16px 56px rgba(0,0,0,.12); }
 .header.is-scrolled .gooey-nav { --gn-pad: 7px; --gn-gap: 2px; --gn-x: 19px; --gn-y: 11px; --gn-muted: rgba(250, 246, 240, .82); }
 .header.is-scrolled .nav-glass { opacity: 1; transform: none; }
@@ -346,9 +350,11 @@ html.js.motion .preloader {
 .header.is-scrolled .gooey-nav__list:not(.gooey-nav__list--active) .gooey-nav__link { text-shadow: 0 1px 10px rgba(0,0,0,.35); }
 .header.on-light .gooey-nav { --gn-muted: rgba(26, 18, 12, .74); --gn-ink: #140a04; }
 .header.on-light .gooey-nav__list .gooey-nav__link { text-shadow: 0 1px 8px rgba(255,255,255,.5); }
-.header.on-light .nav-glass { background: rgba(255, 255, 255, .3); box-shadow:
-    inset 0 0 2px 1px rgba(255,255,255,.7), inset 0 0 10px 4px rgba(255,255,255,.35), inset 0 1px 0 0 rgba(255,255,255,.8),
-    inset 0 0 0 1px rgba(0,0,0,.06), 0 4px 16px rgba(30,20,10,.08), 0 8px 24px rgba(30,20,10,.08), 0 16px 56px rgba(30,20,10,.1); }
+.header.on-light .nav-glass { background:
+    linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.14) 45%, rgba(255,255,255,.2) 100%),
+    rgba(255,255,255,.28); box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,.9), inset 0 0 2px 1px rgba(255,255,255,.75), inset 0 0 12px 4px rgba(255,255,255,.4),
+    inset 0 0 0 1px rgba(0,0,0,.07), 0 4px 16px rgba(30,20,10,.08), 0 8px 24px rgba(30,20,10,.08), 0 16px 56px rgba(30,20,10,.1); }
 
 .gooey-nav__stage { position: relative; max-width: 100%; }
 .gooey-nav__canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
