@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { cases, links, moreBuilds, pricingNote, processSteps, replyPromise, services, stats } from '@/data/site';
 import { Btn } from './Btn';
 import { Clock } from './Clock';
+import { CurrencySwitch } from './CurrencySwitch';
 import { HeroArt } from './HeroArt';
 import { LanyardStage } from './LanyardStage';
 
@@ -107,7 +108,7 @@ export function Services() {
             <li key={s.num} className="service-row">
               <span className="sr-num">{s.num}</span>
               <h3 className="sr-title">{s.title}</h3>
-              <p className="sr-price"><span>Starting from</span> {s.from}</p>
+              <p className="sr-price"><span>Starting from</span><b className="cur cur-inr">{s.from.inr}</b><b className="cur cur-usd">{s.from.usd}</b></p>
               <p className="sr-desc">{s.desc}</p>
               <ul className="sr-tags">{s.tags.map(t => <li key={t}>{t}</li>)}</ul>
               <span className="sr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
@@ -115,7 +116,10 @@ export function Services() {
           ))}
         </ol>
         <div className="services-foot">
-          <p className="services-note">{pricingNote}</p>
+          <div className="services-meta">
+            <p className="services-note">{pricingNote}</p>
+            <CurrencySwitch />
+          </div>
           <a className="link-arrow" href="#contact"><span>Get your fixed quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
         </div>
       </div>

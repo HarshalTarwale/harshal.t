@@ -965,3 +965,13 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
   .only-hover { display: none; }
   .only-touch { display: inline; }
 }
+
+/* 10. Currency: both prices are in the HTML, the switch / boot script picks one (default ₹ without JS) */
+.sr-price .cur { display: block; font-weight: inherit; }
+html:not([data-currency="usd"]) .cur-usd, html[data-currency="usd"] .cur-inr { display: none; }
+.services-meta { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.cur-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(13,12,11,.2); }
+.cur-switch button { padding: 9px 16px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font-family: var(--mono); font-size: calc(11px * var(--fs)); letter-spacing: .06em; text-transform: uppercase; color: #5d5a53; cursor: pointer; transition: background .3s, color .3s; }
+.cur-switch button[aria-pressed="true"] { background: #0d0c0b; color: #f8f8f5; }
+.cur-switch button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+@media (max-width: 650px) { .cur-switch button { min-height: 44px; } }

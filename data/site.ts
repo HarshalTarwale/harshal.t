@@ -35,39 +35,39 @@ export const services = [
     title: 'UI/UX Design',
     desc: 'Clear user journeys, wireframes and polished Figma design systems — designed with the build already in mind.',
     tags: ['Figma', 'Prototyping', 'Design systems', 'Mobile-first'],
-    from: '₹15,000',
+    from: { inr: '₹20,000', usd: '$500' },
   },
   {
     num: '02',
     title: 'Websites',
     desc: 'Fast, responsive brand sites and landing pages with motion that feels expensive and SEO that gets you found.',
     tags: ['Next.js', 'React', 'GSAP', 'SEO'],
-    from: '₹25,000',
+    from: { inr: '₹35,000', usd: '$900' },
   },
   {
     num: '03',
     title: 'E-commerce',
     desc: 'Online stores built around your brand — collections, product pages and carts, ready for Shopify or a custom checkout.',
     tags: ['Storefronts', 'Shopify-ready', 'Headless', 'Catalogues'],
-    from: '₹50,000',
+    from: { inr: '₹60,000', usd: '$1,500' },
   },
   {
     num: '04',
     title: 'Web apps & dashboards',
     desc: 'Full-stack products — auth, databases, APIs, admin panels and real-time dashboards. Secure, typed and tested.',
     tags: ['TypeScript', 'PostgreSQL', 'APIs', 'Real-time'],
-    from: '₹1,00,000',
+    from: { inr: '₹1,50,000', usd: '$3,000' },
   },
 ] as const;
 
 // Starting prices: what a small, well-scoped project costs. Every project still gets a fixed quote.
-export const pricingNote = 'Starting prices for a well-scoped project. You get a fixed quote after a free 15-minute call — no hourly surprises.';
+export const pricingNote = 'Starting prices for a well-scoped project — rupees for India, dollars for international clients. You get a fixed quote after a free 15-minute call — no hourly surprises.';
 
 // FAQ — answers the doubts a client has before messaging. Keep these promises true.
 export const faqs = [
   {
     q: 'How much will my project cost?',
-    a: 'Websites start at ₹25,000, online stores at ₹50,000 and web apps at ₹1,00,000. After a free 15-minute call you get a fixed quote with a clear scope — the price you agree is the price you pay. Share your budget in the brief and you’ll get an honest answer on what fits.',
+    a: 'Websites start at ₹35,000 ($900), online stores at ₹60,000 ($1,500) and web apps at ₹1,50,000 ($3,000) — rupees for clients in India, dollars for everyone else. After a free 15-minute call you get a fixed quote with a clear scope — the price you agree is the price you pay. Share your budget in the brief and you’ll get an honest answer on what fits.',
   },
   {
     q: 'How long does it take?',
