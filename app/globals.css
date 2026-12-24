@@ -334,15 +334,15 @@ html.js.motion .preloader {
     0 4px 16px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.12), 0 16px 56px rgba(0,0,0,.14);
   transition: opacity .5s ease, transform .6s var(--ease-out); }
 .is-refractive .nav-glass {
-  -webkit-backdrop-filter: var(--glass-filter) blur(14px) saturate(1.7) brightness(1.08); backdrop-filter: var(--glass-filter) blur(14px) saturate(1.7) brightness(1.08);
+  -webkit-backdrop-filter: var(--glass-filter) blur(2px) saturate(1.6) brightness(1.1); backdrop-filter: var(--glass-filter) blur(2px) saturate(1.6) brightness(1.1);
   background:
-    linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.03) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 100%),
-    rgba(14, 12, 10, .2); /* frosted veil so labels stay readable over busy content */
+    linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,.04) 100%),
+    rgba(14, 12, 10, .06); /* near-clear: the bent background is the effect */
   box-shadow:
-    inset 0 1px 0 0 rgba(255,255,255,.5),
-    inset 0 -1px 0 0 rgba(255,255,255,.14),
-    inset 0 0 2px 1px rgba(255,255,255,.4),
-    inset 0 0 12px 4px rgba(255,255,255,.14),
+    inset 0 1px 0 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 0 rgba(255,255,255,.2),
+    inset 0 0 2px 1px rgba(255,255,255,.45),
+    inset 0 0 14px 3px rgba(255,255,255,.12),
     0 4px 16px rgba(0,0,0,.1), 0 8px 24px rgba(0,0,0,.1), 0 16px 56px rgba(0,0,0,.12); }
 .header.is-scrolled .gooey-nav { --gn-pad: 7px; --gn-gap: 2px; --gn-x: 19px; --gn-y: 11px; --gn-muted: rgba(250, 246, 240, .82); }
 .header.is-scrolled .nav-glass { opacity: 1; transform: none; }
@@ -351,10 +351,10 @@ html.js.motion .preloader {
 .header.on-light .gooey-nav { --gn-muted: rgba(26, 18, 12, .74); --gn-ink: #140a04; }
 .header.on-light .gooey-nav__list .gooey-nav__link { text-shadow: 0 1px 8px rgba(255,255,255,.5); }
 .header.on-light .nav-glass { background:
-    linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.14) 45%, rgba(255,255,255,.2) 100%),
-    rgba(255,255,255,.28); box-shadow:
-    inset 0 1px 0 0 rgba(255,255,255,.9), inset 0 0 2px 1px rgba(255,255,255,.75), inset 0 0 12px 4px rgba(255,255,255,.4),
-    inset 0 0 0 1px rgba(0,0,0,.07), 0 4px 16px rgba(30,20,10,.08), 0 8px 24px rgba(30,20,10,.08), 0 16px 56px rgba(30,20,10,.1); }
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.1) 100%),
+    rgba(255,255,255,.1); box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,.95), inset 0 0 2px 1px rgba(255,255,255,.8), inset 0 0 12px 4px rgba(255,255,255,.35),
+    inset 0 0 0 1px rgba(0,0,0,.08), 0 4px 16px rgba(30,20,10,.08), 0 8px 24px rgba(30,20,10,.08), 0 16px 56px rgba(30,20,10,.1); }
 
 .gooey-nav__stage { position: relative; max-width: 100%; }
 .gooey-nav__canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
