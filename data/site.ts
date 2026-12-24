@@ -79,7 +79,7 @@ export const faqs = [
   },
   {
     q: 'How many changes can I ask for?',
-    a: 'Two rounds of changes on the design, and one more round on the staging site before launch. That covers almost every project — anything bigger is agreed with you first, never added silently to the bill.',
+    a: 'As many as it takes. I keep refining the design and the build until you’re happy with it — no counting rounds. The only thing quoted separately is brand-new features beyond the scope we agreed, and that’s always discussed with you first, never added silently to the bill.',
   },
   {
     q: 'Will I own the website?',
