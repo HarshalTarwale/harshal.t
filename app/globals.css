@@ -917,15 +917,15 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
 .faq-q { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) 46px; gap: 18px; align-items: center; padding: clamp(22px, 2.2vw, 32px) 0; background: none; border: 0; color: #f1eee8; text-align: left; cursor: pointer; }
 .faq-n { font-family: var(--mono); font-size: calc(11px * var(--fs)); color: #77746d; transition: color .3s; }
 .faq-text { font-family: var(--display); font-weight: 700; font-size: clamp(calc(20px * var(--fs)), 1.75vw, calc(32px * var(--fs))); line-height: 1.15; letter-spacing: -.035em; transition: transform .55s var(--ease-out); }
-.faq-icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); color: #f1eee8; background-origin: border-box; transition: transform .6s var(--ease-out), background .4s, border-color .4s, color .4s; }
-.faq-icon i { position: absolute; width: 14px; height: 1.6px; border-radius: 2px; background: currentColor; }
+.faq-icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; color: #f1eee8; transition: transform .6s var(--ease-out), color .4s; }
+.faq-icon i { position: absolute; width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
 .faq-icon i + i { transform: rotate(90deg); }
-.faq-item.is-open .faq-icon { transform: rotate(135deg); background-image: var(--fire-text); border-color: transparent; color: #0b0a09; box-shadow: 0 8px 26px -8px rgba(255, 90, 31, .55); }
+.faq-item.is-open .faq-icon { transform: rotate(135deg); color: #ff5a1f; }
 .faq-item.is-open .faq-n { color: var(--hot); }
 @media (hover: hover) {
   .faq-q:hover .faq-text { transform: translateX(10px); }
   .faq-q:hover .faq-n { color: var(--hot); }
-  .faq-q:hover .faq-icon { border-color: rgba(255,255,255,.5); }
+  .faq-q:hover .faq-icon { color: #ff5a1f; }
 }
 .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
 .faq-item.is-open .faq-a { grid-template-rows: 1fr; }
@@ -957,4 +957,11 @@ html.motion .contact:not(.is-inview) .blob { animation-play-state: paused; }
 @media (max-width: 650px) {
   .project-options span { min-height: 44px; display: flex; align-items: center; padding: 10px 16px; }
   .brief input:not([type=radio]), .brief textarea { font-size: 16px; }
+}
+
+/* Touch devices can't hover: swap hover-only hints */
+.only-touch { display: none; }
+@media (hover: none) {
+  .only-hover { display: none; }
+  .only-touch { display: inline; }
 }

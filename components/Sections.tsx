@@ -206,7 +206,10 @@ export function Work() {
       <div className="wrap index">
         <div className="index-head">
           <h3 className="index-title">More <em>builds</em></h3>
-          <p className="label">Hover to preview — click to visit</p>
+          <p className="label">
+            <span className="only-hover">Hover to preview — click to visit</span>
+            <span className="only-touch">Tap any project to open it live</span>
+          </p>
         </div>
         <ul className="index-list">
           {moreBuilds.map(b => (
